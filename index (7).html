@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Protection — A Visual Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --surface: #e4ecf2;
+    --card: #ffffff;
+    --border: rgba(0,0,50,0.08);
+    --ink: #0a1420;
+    --muted: #6880a0;
+    --text: #2a3c54;
+    --ocean: #0a5c8c;
+    --ocean-light: #1a8ccc;
+    --ocean-dim: rgba(10,92,140,0.08);
+    --aqua: #0a9080;
+    --aqua-light: #18b8a4;
+    --aqua-dim: rgba(10,144,128,0.09);
+    --coral: #c04830;
+    --coral-light: #e06848;
+    --coral-dim: rgba(192,72,48,0.08);
+    --green: #2a7840;
+    --green-light: #3aaa58;
+    --green-dim: rgba(42,120,64,0.09);
+    --gold: #906020;
+    --gold-light: #c09030;
+    --gold-dim: rgba(144,96,32,0.09);
+    --depth-30: #4a8ab0;
+    --depth-50: #2a6a98;
+    --depth-100: #1a4a78;
+    --depth-200: #0a2a58;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Jost', sans-serif; font-weight: 300; line-height: 1.75; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(180deg, #081828 0%, #0a3050 40%, #0a5878 100%);
+    min-height: 440px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 80px 32px 60px;
+    position: relative; overflow: hidden;
+  }
+  /* Underwater light rays */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      conic-gradient(from 260deg at 20% -10%, transparent 40deg, rgba(26,140,204,0.06) 60deg, transparent 80deg),
+      conic-gradient(from 280deg at 50% -20%, transparent 35deg, rgba(26,140,204,0.05) 55deg, transparent 75deg),
+      conic-gradient(from 300deg at 80% -10%, transparent 38deg, rgba(26,140,204,0.06) 58deg, transparent 78deg);
+    pointer-events: none;
+  }
+  /* Bubble particles */
+  .bubbles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .bubble {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    0% { transform: translateY(100%) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-100%) translateX(20px); opacity: 0; }
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-tag { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 5px; color: var(--aqua-light); text-transform: uppercase; margin-bottom: 14px; }
+  .hero h1 { font-family: 'Spectral', serif; font-size: clamp(44px, 8vw, 90px); font-weight: 300; line-height: 1.0; color: #e0eef8; margin-bottom: 12px; }
+  .hero h1 em { font-style: italic; color: var(--aqua-light); }
+  .hero-sub { font-size: 14px; color: #6890b0; max-width: 480px; margin: 14px auto 0; line-height: 1.7; }
+
+  /* DEPTH METER */
+  .depth-meter { display: flex; gap: 10px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+  .dm-item { padding: 7px 14px; border-radius: 4px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s; }
+  .dm-item:hover { color: var(--aqua-light); border-color: var(--aqua); }
+
+  /* NAV */
+  .nav { background: var(--ink); border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; gap: 5px; padding: 12px 20px; flex-wrap: wrap; position: sticky; top: 0; z-index: 100; justify-content: center; }
+  .nav a { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: #6880a0; text-decoration: none; padding: 5px 10px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.05); transition: all 0.2s; }
+  .nav a:hover { color: var(--aqua-light); border-color: var(--aqua); background: rgba(10,144,128,0.1); }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+  .section-tag { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 4px; color: var(--ocean); text-transform: uppercase; margin-bottom: 8px; }
+  .section h2 { font-family: 'Spectral', serif; font-size: clamp(28px, 4.5vw, 50px); font-weight: 300; color: var(--ink); margin-bottom: 14px; line-height: 1.1; }
+  .rule { width: 44px; height: 2px; background: var(--ocean-light); margin: 8px 0 20px; border-radius: 2px; }
+  p { font-size: 15px; max-width: 700px; margin-bottom: 13px; }
+
+  /* CALLOUT */
+  .callout { border-left: 3px solid var(--ocean); padding: 12px 18px; background: var(--ocean-dim); border-radius: 0 6px 6px 0; margin: 14px 0; font-size: 14px; color: var(--text); }
+  .callout.aqua { border-color: var(--aqua); background: var(--aqua-dim); }
+  .callout.coral { border-color: var(--coral); background: var(--coral-dim); }
+  .callout.green { border-color: var(--green); background: var(--green-dim); }
+  .callout.gold { border-color: var(--gold); background: var(--gold-dim); }
+  .callout strong { color: var(--ink); }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; box-shadow: 0 1px 6px rgba(0,0,0,0.04); }
+  .card h3 { font-family: 'Spectral', serif; font-size: 20px; font-weight: 400; margin-bottom: 6px; color: var(--ink); }
+  .card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
+  .bt-ocean { border-top: 2px solid var(--ocean); }
+  .bt-aqua { border-top: 2px solid var(--aqua); }
+  .bt-coral { border-top: 2px solid var(--coral); }
+  .bt-green { border-top: 2px solid var(--green); }
+
+  /* INFO CARD */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  @media (max-width: 580px) { .two-col { grid-template-columns: 1fr; } }
+  .info-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 5px rgba(0,0,0,0.04); }
+  .info-header { padding: 10px 16px; font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; }
+  .ih-ocean { background: var(--ocean); color: white; }
+  .ih-aqua { background: var(--aqua); color: white; }
+  .ih-coral { background: var(--coral); color: white; }
+  .ih-green { background: var(--green); color: white; }
+  .ih-gold { background: var(--gold); color: white; }
+  .info-body { padding: 16px; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+  .info-body strong { color: var(--text); }
+
+  /* DEPTH CHART — INTERACTIVE */
+  .depth-chart { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+  .dc-header { background: var(--ink); padding: 18px 24px; }
+  .dc-header h3 { font-family: 'Spectral', serif; font-size: 20px; font-weight: 300; color: #e0eef8; }
+  .dc-header p { font-size: 13px; color: #6880a0; margin: 4px 0 0; max-width: 100%; }
+  .dc-row { display: grid; grid-template-columns: 80px 1fr auto; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
+  .dc-row:hover { background: rgba(10,92,140,0.04); }
+  .dc-row:last-child { border-bottom: none; }
+  .dc-depth { font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; }
+  .dc-bar-wrap { height: 20px; background: var(--surface); border-radius: 3px; overflow: hidden; }
+  .dc-bar { height: 100%; border-radius: 3px; display: flex; align-items: center; padding-left: 8px; font-family: 'Space Mono', monospace; font-size: 9px; color: white; font-weight: 700; letter-spacing: 1px; transition: width 0.8s cubic-bezier(0.34, 1.2, 0.64, 1); }
+  .dc-use { font-size: 12px; color: var(--muted); text-align: right; }
+  .dc-expanded { display: none; background: rgba(10,92,140,0.04); padding: 12px 20px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text); }
+  .dc-expanded.open { display: block; }
+
+  /* VULNERABLE POINTS */
+  .vp-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .vp-row { display: flex; gap: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; align-items: flex-start; box-shadow: 0 1px 4px rgba(0,0,0,0.03); }
+  .vp-num { font-family: 'Space Mono', monospace; font-size: 20px; color: var(--ocean-light); min-width: 28px; flex-shrink: 0; line-height: 1.2; }
+  .vp-body h4 { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+  .vp-body p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  /* SEAL TYPE TABS */
+  .seal-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .seal-tab { padding: 7px 16px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 13px; cursor: pointer; font-family: 'Jost', sans-serif; transition: all 0.2s; }
+  .seal-tab.active { border-color: var(--ocean); background: var(--ocean-dim); color: var(--ocean); font-weight: 500; }
+  .seal-state { display: none; }
+  .seal-state.active { display: block; }
+
+  /* TESTING METHOD CARDS */
+  .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+  .test-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .tc-header { padding: 14px 18px 10px; }
+  .tc-header h3 { font-family: 'Spectral', serif; font-size: 20px; font-weight: 400; color: var(--ink); }
+  .tc-icon { font-size: 28px; margin-bottom: 6px; }
+  .tc-body { padding: 0 18px 18px; }
+  .tc-step { display: flex; gap: 10px; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+  .tc-step-num { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--ocean); min-width: 18px; }
+  .tc-pros, .tc-cons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tc-pro, .tc-con { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1px; padding: 3px 8px; border-radius: 20px; }
+  .tc-pro { background: var(--green-dim); color: var(--green); border: 1px solid var(--green); }
+  .tc-con { background: var(--coral-dim); color: var(--coral); border: 1px solid var(--coral); }
+
+  /* QUIZ */
+  .quiz-section { background: var(--ink); padding: 64px 0; }
+  .quiz-section h2 { font-family: 'Spectral', serif; font-size: clamp(28px, 4vw, 46px); font-weight: 300; color: #e0eef8; margin-bottom: 8px; }
+  .quiz-section .rule { background: var(--aqua-light); }
+  .quiz-section .section-tag { color: var(--aqua-light); }
+  .quiz-score { font-family: 'Space Mono', monospace; font-size: 13px; color: #6880a0; margin-bottom: 24px; }
+  .q-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 22px; margin-bottom: 14px; }
+  .q-item .q-text { font-size: 14.5px; color: #c0d4e8; margin-bottom: 14px; line-height: 1.65; font-family: 'Jost', sans-serif; font-weight: 300; }
+  .q-badge { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; padding: 2px 8px; border-radius: 20px; background: rgba(10,144,128,0.15); color: var(--aqua-light); border: 1px solid rgba(10,144,128,0.3); text-transform: uppercase; display: inline-block; margin-bottom: 10px; }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); cursor: pointer; transition: all 0.15s; font-size: 13.5px; color: #8090a8; font-family: 'Jost', sans-serif; }
+  .q-opt:hover { border-color: rgba(26,140,204,0.4); color: #c0d4e8; background: rgba(10,92,140,0.08); }
+  .q-opt.selected { border-color: var(--aqua); background: var(--aqua-dim); color: var(--aqua-light); }
+  .q-opt.correct { border-color: var(--green-light) !important; background: var(--green-dim) !important; color: var(--green-light) !important; }
+  .q-opt.wrong { border-color: var(--coral) !important; background: var(--coral-dim) !important; color: var(--coral-light) !important; }
+  .q-opt.revealed-correct { border-color: rgba(58,170,88,0.4) !important; background: rgba(42,120,64,0.05) !important; color: #58a878 !important; }
+  .q-check { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+  .q-opt.selected .q-check, .q-opt.correct .q-check { background: var(--aqua); border-color: var(--aqua); color: white; }
+  .q-opt.wrong .q-check { background: var(--coral); border-color: var(--coral); color: white; }
+  .q-opt.revealed-correct .q-check { background: var(--green); border-color: var(--green); color: white; }
+  .q-multi-note { font-family: 'Space Mono', monospace; font-size: 9px; color: #6880a0; margin-bottom: 8px; letter-spacing: 1px; }
+  .q-feedback { font-size: 12.5px; margin-top: 10px; padding: 10px 14px; border-radius: 5px; display: none; }
+  .q-feedback.show { display: block; }
+  .q-feedback.ok { background: var(--green-dim); color: var(--green-light); border: 1px solid rgba(42,120,64,0.2); }
+  .q-feedback.fail { background: var(--coral-dim); color: var(--coral-light); border: 1px solid rgba(192,72,48,0.2); }
+  .submit-btn { background: var(--ocean); color: white; border: none; padding: 10px 24px; border-radius: 6px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; margin-top: 10px; transition: background 0.2s; }
+  .submit-btn:hover { background: var(--ocean-light); }
+  .submit-btn:disabled { opacity: 0.4; cursor: default; }
+  .score-panel { background: rgba(10,144,128,0.08); border: 1px solid rgba(10,144,128,0.2); border-radius: 8px; padding: 20px 24px; margin-top: 24px; text-align: center; display: none; }
+  .score-panel.show { display: block; }
+  .sp-val { font-family: 'Spectral', serif; font-size: 56px; font-weight: 300; color: var(--aqua-light); }
+  .sp-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #6880a0; margin-top: 4px; }
+  .sp-msg { font-size: 14px; color: #8090a8; margin-top: 10px; }
+
+  /* SUMMARY */
+  .summary { background: linear-gradient(180deg, #0a3050, #081828); padding: 64px 32px; text-align: center; }
+  .sum-tag { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 4px; color: var(--aqua-light); text-transform: uppercase; margin-bottom: 14px; }
+  .summary blockquote { font-family: 'Spectral', serif; font-style: italic; font-weight: 300; font-size: clamp(17px, 2.8vw, 26px); color: #c0d8f0; max-width: 660px; margin: 0 auto; line-height: 1.6; }
+
+  footer { text-align: center; padding: 24px; font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--muted); border-top: 1px solid var(--border); text-transform: uppercase; background: var(--surface); }
+  svg text { font-family: 'Jost', sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="bubbles" id="bubbles"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Watchmaking Fundamentals — Part IX</div>
+    <h1>Water<br><em>Protection</em></h1>
+    <p class="hero-sub">Ratings, sealing points, crown types, testing methods — everything you need to understand and verify that a watch keeps water where it belongs.</p>
+    <div class="depth-meter">
+      <div class="dm-item">30 m / 3 bar</div>
+      <div class="dm-item">50 m / 5 bar</div>
+      <div class="dm-item">100 m / 10 bar</div>
+      <div class="dm-item">200 m / 20 bar</div>
+      <div class="dm-item">ISO 22810:2010</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#ratings">Ratings</a>
+  <a href="#vulnerable">Leak Points</a>
+  <a href="#crystal">Crystal</a>
+  <a href="#back">Case Back</a>
+  <a href="#crown">Crown</a>
+  <a href="#testing">Testing</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<!-- SECTION 1: RATINGS -->
+<div class="section" id="ratings">
+  <div class="container">
+    <div class="section-tag">01 — Ratings & Standards</div>
+    <h2>"Water Resistant" — Not "Waterproof"</h2>
+    <div class="rule"></div>
+    <p>The term <em>waterproof</em> was used on mass-produced wristwatches from the mid-20th century — but it was always misleading. No watch can guarantee zero water ingress under all conditions. Manufacturers eventually replaced the term with <strong>water resistant</strong>, paired with a pressure rating. The governing standard is <strong>ISO 22810:2010</strong> (general watches) and <strong>ISO 6425:1996</strong> (diver's watches specifically).</p>
+    <p>The rating is tested once, using <em>static pressure</em> on newly manufactured samples. Real-world use — arm movement, knocks, thermal shock — means the rated depth is not a safe diving depth. It is a guide to the kind of activity a watch can tolerate.</p>
+
+    <!-- INTERACTIVE DEPTH CHART -->
+    <div class="depth-chart" id="depthChart">
+      <div class="dc-header">
+        <h3>What the Ratings Actually Mean</h3>
+        <p>Click any row for more detail. Units: 1 atm ≈ 1 bar ≈ 10 m depth (above atmospheric pressure).</p>
+      </div>
+      <div class="dc-row" onclick="toggleDepth(this, '30m-info')">
+        <div class="dc-depth" style="color:var(--depth-30);">30 m</div>
+        <div class="dc-bar-wrap"><div class="dc-bar" id="bar-30m" style="width:0%; background:var(--depth-30);">3 ATM</div></div>
+        <div class="dc-use">Splash / daily wash</div>
+      </div>
+      <div class="dc-expanded" id="30m-info">
+        <strong>3 atm / 3 bar:</strong> Resistant to splashes and brief contact with water. Suitable for hand washing and rain. Not suitable for showering, swimming, or anything more than incidental water contact. A common rating for dress watches.
+      </div>
+      <div class="dc-row" onclick="toggleDepth(this, '50m-info')">
+        <div class="dc-depth" style="color:var(--depth-50);">50 m</div>
+        <div class="dc-bar-wrap"><div class="dc-bar" id="bar-50m" style="width:0%; background:var(--depth-50);">5 ATM</div></div>
+        <div class="dc-use">Surface swimming</div>
+      </div>
+      <div class="dc-expanded" id="50m-info">
+        <strong>5 atm / 5 bar:</strong> The most common rating. Suitable for occasional showering and surface swimming in calm water. Not suitable for diving, snorkelling, or vigorous water sports. The movement of the arm while swimming creates much higher instantaneous pressures than the static rating implies.
+      </div>
+      <div class="dc-row" onclick="toggleDepth(this, '100m-info')">
+        <div class="dc-depth" style="color:var(--depth-100);">100 m</div>
+        <div class="dc-bar-wrap"><div class="dc-bar" id="bar-100m" style="width:0%; background:var(--depth-100);">10 ATM</div></div>
+        <div class="dc-use">Snorkelling</div>
+      </div>
+      <div class="dc-expanded" id="100m-info">
+        <strong>10 atm / 10 bar:</strong> Suitable for snorkelling and recreational swimming, including pools. Not certified for scuba diving unless the watch is specifically marked as a Diver's watch to ISO 6425. A 100 m rating on a non-diver's watch does not mean it is safe at 100 m depth.
+      </div>
+      <div class="dc-row" onclick="toggleDepth(this, '200m-info')">
+        <div class="dc-depth" style="color:var(--depth-200);">200 m</div>
+        <div class="dc-bar-wrap"><div class="dc-bar" id="bar-200m" style="width:0%; background:var(--depth-200);">20 ATM</div></div>
+        <div class="dc-use">Water sports (not scuba)</div>
+      </div>
+      <div class="dc-expanded" id="200m-info">
+        <strong>20 atm / 20 bar:</strong> Suitable for water sports with the exception of scuba diving — unless the watch carries the ISO 6425 diver's watch mark. The ISO 6425 diver's standard includes additional requirements: visibility, luminosity, magnetic resistance, shock resistance, and strap security.
+      </div>
+      <div class="dc-row" onclick="toggleDepth(this, 'diver-info')" style="background:rgba(192,72,48,0.03);">
+        <div class="dc-depth" style="color:var(--coral);">DIVER</div>
+        <div class="dc-bar-wrap"><div class="dc-bar" id="bar-diver" style="width:0%; background:var(--coral);">ISO 6425</div></div>
+        <div class="dc-use" style="color:var(--coral);">Scuba only if marked</div>
+      </div>
+      <div class="dc-expanded" id="diver-info" style="border-color:var(--coral-dim); background:var(--coral-dim);">
+        <strong>ISO 6425:1996 — Diver's watches only:</strong> If a watch is designed to meet this standard, it will be marked on the dial or case back. Only watches with this specific indication are suitable for scuba diving. <em>Never agree to test or re-seal a diver's watch</em> without calibrated testing equipment and appropriate insurance — refer the customer to the brand's official service centre. A diver's life can depend on it.
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <strong>Why 30 m doesn't mean you can wear it at 30 m:</strong> The test is conducted once, on a new watch, using static pressure. Your arm swinging through the water generates dynamic pressures many times higher than the static equivalent of the depth you're at. The rating is a guide to activity type, not a depth limit.
+    </div>
+
+    <div class="callout aqua">
+      <strong>Water resistance = dust resistance too.</strong> A well-sealed watch case is also protected against dust and dirt ingress. An unprotected case "breathes" with temperature changes, drawing in dust and humid air — this mixes with lubricating oils to form an abrasive paste that stops or damages the movement. This was the most common cause of watch problems before water-resistant designs became universal.
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: VULNERABLE POINTS -->
+<div class="section" id="vulnerable">
+  <div class="container">
+    <div class="section-tag">02 — Where Water Gets In</div>
+    <h2>The Six Vulnerable Points</h2>
+    <div class="rule"></div>
+    <p>Water enters wherever the case has an opening. Fewer openings means easier sealing. Each entry point requires a different sealing solution.</p>
+
+    <div class="vp-list">
+      <div class="vp-row">
+        <div class="vp-num">1</div>
+        <div class="vp-body"><h4>Crystal → Bezel</h4><p>Where the watch glass fits into the bezel. Sealed by compression (acrylic with tension ring), adhesive (UV-cured or two-part), or a gasket — depending on the glass material and era of manufacture.</p></div>
+      </div>
+      <div class="vp-row">
+        <div class="vp-num">2</div>
+        <div class="vp-body"><h4>Bezel → Case</h4><p>Where a separate bezel snaps onto the case body. Typically sealed with a synthetic rubber O-ring. Most dive bezel rings are not part of the water resistance path — they sit on top of the case.</p></div>
+      </div>
+      <div class="vp-row">
+        <div class="vp-num">3</div>
+        <div class="vp-body"><h4>Case Back → Case</h4><p>The most commonly serviced seal point. Snap-on backs use an O-ring; screw-on backs use an O-ring or a flat rectangular gasket (often red — used by Gucci, Omega, Longines, Tissot and others). Always replace like-for-like. Lubricate with silicone grease before fitting.</p></div>
+      </div>
+      <div class="vp-row">
+        <div class="vp-num">4</div>
+        <div class="vp-body"><h4>Crown → Pipe</h4><p>The most complex seal — the stem must pass through this point and remain operable. Various O-ring arrangements are used (inside the crown bearing against the pipe exterior, or on the crown projection bearing against the pipe interior). Screw-down crowns use a compressed seal. See Section 05 for full detail.</p></div>
+      </div>
+      <div class="vp-row">
+        <div class="vp-num">5</div>
+        <div class="vp-body"><h4>Pushers → Pipes</h4><p>Chronograph and other function pushers use small O-rings around their outer diameter. In general, pushers should <em>not</em> be operated while the watch is underwater. If a pusher leaks, replace the complete pusher unit — or the O-ring if the design allows.</p></div>
+      </div>
+      <div class="vp-row">
+        <div class="vp-num">6</div>
+        <div class="vp-body"><h4>Crown & Pusher Pipes → Case</h4><p>The tubes through which stems and pusher rods pass must be sealed into the case body. Most rely on a tight friction fit; adhesives are also used. Higher-quality cases with screw-down crowns often have threaded pipe-to-case joints.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: CRYSTAL SEALING -->
+<div class="section" id="crystal">
+  <div class="container">
+    <div class="section-tag">03 — Crystal Sealing</div>
+    <h2>Watch Glass Sealing Methods</h2>
+    <div class="rule"></div>
+
+    <div class="seal-tabs">
+      <button class="seal-tab active" onclick="sealTab(this,'acrylic')">Acrylic (Compression)</button>
+      <button class="seal-tab" onclick="sealTab(this,'tension')">Acrylic + Tension Ring</button>
+      <button class="seal-tab" onclick="sealTab(this,'adhesive')">Mineral / Adhesive</button>
+      <button class="seal-tab" onclick="sealTab(this,'gasket')">Mineral / Gasket</button>
+    </div>
+
+    <div class="seal-state active" id="seal-acrylic">
+      <div class="two-col">
+        <div class="info-card">
+          <div class="info-header ih-ocean">Standard Acrylic (20th Century)</div>
+          <div class="info-body">
+            Acrylic glasses are made <strong>slightly oversized</strong> (~0.1 mm) for the bezel. A compression tool squeezes them to a smaller diameter for fitting. When released, they expand outward and grip the bezel by tension.<br><br>
+            <strong>Water resistance:</strong> None reliably. The outward tension against the bezel is insufficient to seal against water. Acrylic also deteriorates with age — the tension decreases over time, eventually loosening.
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-header ih-ocean">When You'll Encounter It</div>
+          <div class="info-body">
+            Almost all watches made before the 1980s without a water resistance claim. Very common on vintage dress watches, military watches, and everyday pieces from that era.<br><br>
+            These watches will often show dirt ingress — the case "breathed" with temperature changes over the decades, drawing in dust which mixed with old lubricants.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seal-state" id="seal-tension">
+      <div class="two-col">
+        <div class="info-card">
+          <div class="info-header ih-aqua">Acrylic + Tension Ring (Water-Resistant Era)</div>
+          <div class="info-body">
+            A metal tension ring fits around the <em>inside</em> of the acrylic glass. The ring is virtually incompressible — standard compression tools won't work. A <strong>special press tool</strong> is needed to force the glass into the bezel.<br><br>
+            The pressure between glass and bezel is now sufficient to ensure a water-resistant seal. Crucially, the metal ring does not diminish with age — unlike the acrylic itself — so the seal remains effective long-term.
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-header ih-aqua">Identifying Tension Ring Crystals</div>
+          <div class="info-body">
+            Look for a visible metal ring around the inside edge of the glass when viewed from the dial side. Standard compression tools will damage these — always use a press tool.<br><br>
+            Common on 1960s–1980s water-resistant watches before mineral glass became dominant.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seal-state" id="seal-adhesive">
+      <div class="two-col">
+        <div class="info-card">
+          <div class="info-header ih-ocean">Mineral / Sapphire + Adhesive</div>
+          <div class="info-body">
+            Mineral glass and synthetic sapphire (used in almost all modern watches from the 1980s onward) cannot be compressed — they must be fixed with adhesive or a gasket.<br><br>
+            <strong>Adhesive method:</strong> A bed of UV-curing adhesive (or two-part adhesive for masked edges) is distributed around the inner bezel surface. The glass is lowered in and rotated slightly to ensure even coverage. After the adhesive sets under UV light, the glass is held firmly with a water-resistant seal.
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-header ih-ocean">Adhesive Repair</div>
+          <div class="info-body">
+            UV adhesive can be softened and removed with heat (carefully applied). Replacement involves applying fresh UV adhesive around the bezel rim and curing with a UV lamp.<br><br>
+            Some two-part adhesives are used where the crystal edge is masked (frosted or decorated) — UV light cannot penetrate to cure the adhesive in those areas.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seal-state" id="seal-gasket">
+      <div class="two-col">
+        <div class="info-card">
+          <div class="info-header ih-aqua">Mineral / Sapphire + Gasket</div>
+          <div class="info-body">
+            In the simplest gasket system, the bezel has a nylon (or similar) gasket around its inner edge. The glass is pressed down into this gasket — the tight, controlled fit ensures both water resistance and glass retention.<br><br>
+            More sophisticated systems clamp the glass <em>between two gaskets</em>, sometimes with the glass inserted from the underside of the bezel. These provide the highest grades of water protection for the crystal-to-bezel joint.
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-header ih-aqua">Why Gaskets Are Preferred</div>
+          <div class="info-body">
+            Adhesives are satisfactory for most water resistance levels, but gaskets are used for the highest-rated watches. They are replaceable without UV equipment, and a well-compressed gasket provides a reliable, verifiable seal.<br><br>
+            O-rings come with circular or rectangular cross-sections. Red flat gaskets are always rectangular and are used by several major brands. <strong>Always replace with the same type.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: CASE BACK -->
+<div class="section" id="back">
+  <div class="container">
+    <div class="section-tag">04 — Case Back Sealing</div>
+    <h2>Back Gaskets & O-Rings</h2>
+    <div class="rule"></div>
+    <div class="cards">
+      <div class="card bt-ocean">
+        <h3>Screw-On Back</h3>
+        <p>Best water resistance. Uses either a synthetic rubber O-ring or a hard flat gasket (red rectangular type — Omega, Longines, Tissot etc.). Tighten until the gasket is compressed to create a reliable seal — firm but not overtorqued.</p>
+      </div>
+      <div class="card bt-aqua">
+        <h3>Snap-On Back</h3>
+        <p>Adequate for low water resistance ratings. Uses a synthetic rubber O-ring (circular or rectangular cross-section). The O-ring allows the back to compress closed. Water resistance diminishes more quickly as the O-ring ages.</p>
+      </div>
+      <div class="card bt-aqua">
+        <h3>O-Ring Cross Sections</h3>
+        <p>O-rings come in circular cross-section (round) or rectangular cross-section (flat/square). Red flat gaskets are always rectangular. Always replace like-for-like — do not substitute one type for the other. Lubricate with silicone grease before fitting.</p>
+      </div>
+      <div class="card bt-coral">
+        <h3>Fitting Rules</h3>
+        <p>Mating surfaces on the case back and case body must be completely clean before fitting any gasket. Apply a thin film of silicone grease over the gasket. Finger marks, dust, or hair under a gasket will cause a leak and can degrade the rubber over time.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: CROWN TYPES -->
+<div class="section" id="crown">
+  <div class="container">
+    <div class="section-tag">05 — Crown Sealing</div>
+    <h2>Three Ways to Seal the Crown</h2>
+    <div class="rule"></div>
+    <p>The crown presents the most complex sealing challenge: the stem must pass through the case pipe and remain operable for winding and setting — yet the joint must be watertight. Three main approaches are used.</p>
+
+    <!-- SVG COMPARISON -->
+    <svg viewBox="0 0 600 200" width="100%" style="max-width:600px; display:block; margin:16px auto;">
+      <!-- Type 1 -->
+      <g>
+        <text x="100" y="20" text-anchor="middle" fill="var(--ocean)" font-size="11" font-family="Space Mono" letter-spacing="1">TYPE 1</text>
+        <!-- Case pipe -->
+        <rect x="60" y="70" width="30" height="100" rx="3" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+        <!-- Stem -->
+        <rect x="71" y="80" width="8" height="80" fill="#c89838" rx="2"/>
+        <!-- Crown body -->
+        <rect x="30" y="80" width="32" height="60" rx="6" fill="var(--surface)" stroke="var(--ocean)" stroke-width="1.5"/>
+        <!-- O-ring inside crown -->
+        <ellipse cx="46" cy="110" rx="5" ry="5" fill="rgba(10,144,128,0.3)" stroke="var(--aqua)" stroke-width="1.5"/>
+        <text x="100" y="118" text-anchor="middle" fill="var(--muted)" font-size="10">O-ring inside crown</text>
+        <text x="100" y="130" text-anchor="middle" fill="var(--muted)" font-size="10">→ seals vs pipe exterior</text>
+        <text x="100" y="178" text-anchor="middle" fill="var(--muted)" font-size="9.5">Simple, common design</text>
+      </g>
+      <!-- Type 2 -->
+      <g>
+        <text x="300" y="20" text-anchor="middle" fill="var(--ocean)" font-size="11" font-family="Space Mono" letter-spacing="1">TYPE 2</text>
+        <rect x="260" y="70" width="30" height="100" rx="3" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+        <rect x="271" y="80" width="8" height="80" fill="#c89838" rx="2"/>
+        <!-- Crown projection with O-ring -->
+        <rect x="230" y="80" width="32" height="60" rx="6" fill="var(--surface)" stroke="var(--ocean)" stroke-width="1.5"/>
+        <rect x="258" y="100" width="8" height="20" rx="2" fill="#888"/>
+        <!-- O-ring on crown projection -->
+        <ellipse cx="262" cy="110" rx="4" ry="5" fill="rgba(10,144,128,0.3)" stroke="var(--aqua)" stroke-width="1.5"/>
+        <text x="300" y="118" text-anchor="middle" fill="var(--muted)" font-size="10">O-ring on crown stem</text>
+        <text x="300" y="130" text-anchor="middle" fill="var(--muted)" font-size="10">→ seals vs pipe interior</text>
+        <text x="300" y="178" text-anchor="middle" fill="var(--muted)" font-size="9.5">Also common, slightly better seal</text>
+      </g>
+      <!-- Type 3: Screw-down -->
+      <g>
+        <text x="500" y="20" text-anchor="middle" fill="var(--coral)" font-size="11" font-family="Space Mono" letter-spacing="1">SCREW-DOWN</text>
+        <!-- Threaded pipe -->
+        <rect x="470" y="70" width="30" height="100" rx="3" fill="var(--surface)" stroke="var(--coral)" stroke-width="1.5"/>
+        <!-- Thread lines on pipe -->
+        <line x1="470" y1="80" x2="500" y2="80" stroke="var(--coral)" stroke-width="0.8" opacity="0.5"/>
+        <line x1="470" y1="88" x2="500" y2="88" stroke="var(--coral)" stroke-width="0.8" opacity="0.5"/>
+        <line x1="470" y1="96" x2="500" y2="96" stroke="var(--coral)" stroke-width="0.8" opacity="0.5"/>
+        <rect x="481" y="80" width="8" height="80" fill="#c89838" rx="2"/>
+        <!-- Crown screwed in -->
+        <rect x="440" y="75" width="32" height="70" rx="6" fill="var(--surface)" stroke="var(--coral)" stroke-width="1.5"/>
+        <!-- Seal at pipe end -->
+        <rect x="468" y="138" width="8" height="6" rx="1" fill="rgba(10,144,128,0.5)" stroke="var(--aqua)" stroke-width="1"/>
+        <text x="500" y="164" text-anchor="middle" fill="var(--muted)" font-size="10">Crown screws onto pipe</text>
+        <text x="500" y="176" text-anchor="middle" fill="var(--muted)" font-size="10">seal compressed at pipe end</text>
+        <text x="500" y="188" text-anchor="middle" fill="var(--coral)" font-size="9.5">Best water resistance</text>
+      </g>
+    </svg>
+
+    <div class="callout" style="margin-top:4px;">
+      <strong>Screw-down crown mechanism detail:</strong> The crown is made in two parts — an inner part that screws onto the stem, and an outer part free to move inward against a spring. Two keyway slots in the crown engage projections on the upper stem, allowing the crown to turn the stem for winding when unscrewed. The crown must be unscrewed first before it can be pulled to the setting position. When pushed in and screwed down, the clutch disengages and the seal is compressed — the watch is locked.
+    </div>
+
+    <div class="callout coral">
+      <strong>Showering warning:</strong> Repeated thermal shock — moving from hot steam to cold water — gradually degrades the greased gaskets that seal the watch. Soaps designed to remove body oils can also attack gasket materials. A watch may tolerate showering for years and then fail unexpectedly. The safe answer is: take it off.
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6: TESTING -->
+<div class="section" id="testing">
+  <div class="container">
+    <div class="section-tag">06 — Testing Methods</div>
+    <h2>How Water Resistance Is Verified</h2>
+    <div class="rule"></div>
+    <p>Testing is conducted at ambient temperature between 18–25°C. Water temperature equals ambient temperature except for the thermal shock test. Three main testing approaches are used.</p>
+
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="tc-header">
+          <div class="tc-icon">🫧</div>
+          <h3>Wet (Overpressure) Test</h3>
+        </div>
+        <div class="tc-body">
+          <div class="tc-step"><div class="tc-step-num">1</div><div>Watch placed in air space at the top of a sealed chamber half-filled with water</div></div>
+          <div class="tc-step"><div class="tc-step-num">2</div><div>Chamber pressurised to the rated pressure. If the watch leaks, air enters to equalise.</div></div>
+          <div class="tc-step"><div class="tc-step-num">3</div><div>After <strong>10 minutes</strong> (minimum), watch is lowered into the water.</div></div>
+          <div class="tc-step"><div class="tc-step-num">4</div><div>Pressure released slowly over 1 minute. Any air that entered the case bubbles out, revealing a leak — and its location.</div></div>
+          <div class="tc-step"><div class="tc-step-num">5</div><div>Note: bubbles from under the bezel and spring bars are expected — watch the case itself.</div></div>
+          <div class="tc-pros">
+            <span class="tc-pro">Shows leak location</span>
+            <span class="tc-pro">No specialist equipment</span>
+            <span class="tc-pro">Tests air (more penetrating than water)</span>
+          </div>
+          <div class="tc-cons">
+            <span class="tc-con">Operator dependent</span>
+            <span class="tc-con">Spring bar bubbles can mislead</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="tc-header">
+          <div class="tc-icon">💧</div>
+          <h3>Condensation Test</h3>
+        </div>
+        <div class="tc-body">
+          <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Confirms no water entered during the overpressure test.</p>
+          <div class="tc-step"><div class="tc-step-num">1</div><div>Heat the watch on a plate to <strong>40–45°C (104–113°F)</strong> until the crystal reaches that temperature</div></div>
+          <div class="tc-step"><div class="tc-step-num">2</div><div>Place a drop of cold water (18–25°C) on the crystal — or a cold wet pad for crystals >2 mm thick</div></div>
+          <div class="tc-step"><div class="tc-step-num">3</div><div>After ~1 minute, wipe dry and inspect for condensation on the inside of the crystal</div></div>
+          <div class="tc-step"><div class="tc-step-num">4</div><div>Condensation that dissipates within 1 minute is NOT a fail</div></div>
+          <div class="tc-pros">
+            <span class="tc-pro">Confirms no water ingress</span>
+            <span class="tc-pro">Simple equipment</span>
+          </div>
+          <div class="tc-cons">
+            <span class="tc-con">Not reliable for crystals >2 mm (use wet pad)</span>
+            <span class="tc-con">High-humidity sealing can false-fail</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="tc-header">
+          <div class="tc-icon">📐</div>
+          <h3>Dry Test</h3>
+        </div>
+        <div class="tc-body">
+          <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">No water used. Measures case deformation under pressure instead.</p>
+          <div class="tc-step"><div class="tc-step-num">1</div><div>Watch sealed in a pressurised chamber. Case back and crystal bow inward as pressure builds.</div></div>
+          <div class="tc-step"><div class="tc-step-num">2</div><div>If sealed: case deformation stays constant as pressure is held.</div></div>
+          <div class="tc-step"><div class="tc-step-num">3</div><div>If leaking: air enters, pressure equalises, case returns toward normal shape.</div></div>
+          <div class="tc-step"><div class="tc-step-num">4</div><div>Machine measures this deformation change with high precision.</div></div>
+          <div class="tc-pros">
+            <span class="tc-pro">No water ingress risk</span>
+            <span class="tc-pro">More accurate than wet</span>
+            <span class="tc-pro">No bubble ambiguity</span>
+          </div>
+          <div class="tc-cons">
+            <span class="tc-con">Very expensive equipment</span>
+            <span class="tc-con">Major leaks equalise too fast — shows false pass</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="tc-header">
+          <div class="tc-icon">🌡️</div>
+          <h3>Thermal Shock Test</h3>
+        </div>
+        <div class="tc-body">
+          <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">For watches worn in rapidly changing temperature environments.</p>
+          <div class="tc-step"><div class="tc-step-num">1</div><div>Immerse to 10 cm ± 2 cm in water at <strong>40°C (104°F)</strong> for 5 min</div></div>
+          <div class="tc-step"><div class="tc-step-num">2</div><div>Transfer (within 1 minute) to water at <strong>20°C (68°F)</strong> for 5 min</div></div>
+          <div class="tc-step"><div class="tc-step-num">3</div><div>Return to 40°C for 5 min</div></div>
+          <div class="tc-step"><div class="tc-step-num">4</div><div>If crystal is clear, follow with condensation test</div></div>
+          <div class="tc-pros"><span class="tc-pro">Tests real-world conditions</span></div>
+          <div class="tc-cons"><span class="tc-con">Gaskets degrade faster under repeated thermal cycling</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout coral" style="margin-top:16px;">
+      <strong>The vacuum tester — not recommended:</strong> A perfect vacuum is only 1 atm below atmospheric pressure — roughly equivalent to 10 m of water. This is below the rated pressure of most modern watches, making the vacuum tester inadequate. It also tests in the reverse direction (higher pressure inside than outside), which may give a misleading result.
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz-section" id="quiz">
+  <div class="container">
+    <div class="section-tag">07 — Test Your Knowledge</div>
+    <h2>Water Protection Quiz</h2>
+    <div class="rule"></div>
+    <div class="quiz-score" id="quiz-status">14 questions — select your answers and submit each one</div>
+
+    <!-- Q1 -->
+    <div class="q-item" id="qi1">
+      <div class="q-badge">Single answer</div>
+      <div class="q-text">1. "Waterproof" was eventually replaced by which term, also accompanied by a pressure rating?</div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="selectSingle(this,'qi1')"><div class="q-check"></div>Water blocker</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi1')"><div class="q-check"></div>Water sealer</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi1')"><div class="q-check"></div>Water preventer</div>
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi1')"><div class="q-check"></div>Water resistant</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi1', 'Water resistant became the standard term, combined with a pressure rating in atm/bar/metres.')">Submit</button>
+      <div class="q-feedback" id="qi1-fb"></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-item" id="qi2">
+      <div class="q-badge">True / False</div>
+      <div class="q-text">2. A watch marked "Water resistant to 100 m (10 atm)" is suitable for scuba diving.</div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="selectSingle(this,'qi2')"><div class="q-check"></div>True</div>
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi2')"><div class="q-check"></div>False</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi2', 'False. Only watches marked with the ISO 6425 diver\'s standard on the dial or case back are suitable for scuba diving — regardless of their depth rating.')">Submit</button>
+      <div class="q-feedback" id="qi2-fb"></div>
+    </div>
+
+    <!-- Q3 multi -->
+    <div class="q-item" id="qi3">
+      <div class="q-badge">Multiple answers</div>
+      <div class="q-text">3. Which of the following are potential water leakage points in a watch case? (Select all that apply)</div>
+      <div class="q-multi-note">SELECT ALL THAT APPLY</div>
+      <div class="q-opts" id="qi3-opts">
+        <div class="q-opt" data-correct onclick="toggleMulti(this)"><div class="q-check"></div>Where the watch glass (crystal) fits the bezel</div>
+        <div class="q-opt" onclick="toggleMulti(this)"><div class="q-check"></div>Between the straps and their lugs</div>
+        <div class="q-opt" data-correct onclick="toggleMulti(this)"><div class="q-check"></div>Where the bezel fits the case</div>
+        <div class="q-opt" data-correct onclick="toggleMulti(this)"><div class="q-check"></div>Where the back fits the case</div>
+        <div class="q-opt" data-correct onclick="toggleMulti(this)"><div class="q-check"></div>Between the crown and its pipe</div>
+        <div class="q-opt" data-correct onclick="toggleMulti(this)"><div class="q-check"></div>Between the pushers (where used) and their pipes</div>
+        <div class="q-opt" data-correct onclick="toggleMulti(this)"><div class="q-check"></div>Where the pipes (for crown and pushers) fit in the case</div>
+      </div>
+      <button class="submit-btn" onclick="submitMulti('qi3', 'Straps/lugs are not part of the water resistance path. All other options are genuine leak points that require sealing.')">Submit</button>
+      <div class="q-feedback" id="qi3-fb"></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-item" id="qi4">
+      <div class="q-badge">Single answer</div>
+      <div class="q-text">4. Which statement best describes the evolution of water-resistant watch glasses?</div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="selectSingle(this,'qi4')"><div class="q-check"></div>All modern watches use acrylic glasses for the best water-resistant fit</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi4')"><div class="q-check"></div>Mineral glass and synthetic sapphire are compressible and are squeezed to fit the bezel</div>
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi4')"><div class="q-check"></div>In older watches, a tension ring was used with acrylic glass to ensure a tighter, more durable water-resistant fit</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi4')"><div class="q-check"></div>Adhesives always require UV for setting and are not used for water resistance</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi4', 'The tension ring (inside the acrylic) provided incompressible, age-stable pressure against the bezel — the key improvement over plain acrylic compression.')">Submit</button>
+      <div class="q-feedback" id="qi4-fb"></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-item" id="qi5">
+      <div class="q-badge">Single answer</div>
+      <div class="q-text">5. Which statement about O-rings and gaskets is TRUE?</div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="selectSingle(this,'qi5')"><div class="q-check"></div>Snap-on backs always use a red gasket</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi5')"><div class="q-check"></div>O-rings only come with a rectangular cross section</div>
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi5')"><div class="q-check"></div>Screw-on backs can use either a synthetic rubber ring or a harder red flat gasket</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi5')"><div class="q-check"></div>It is fine to mix and match O-ring types when replacing</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi5', 'Screw-on backs use either type. The red flat rectangular gasket is used by Omega, Longines, Tissot, Gucci and others. Always replace like-for-like and lubricate with silicone grease.')">Submit</button>
+      <div class="q-feedback" id="qi5-fb"></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-item" id="qi6">
+      <div class="q-badge">Single answer</div>
+      <div class="q-text">6. Which best describes the screw-down crown mechanism?</div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="selectSingle(this,'qi6')"><div class="q-check"></div>All watch crowns use an internal O-ring to seal against the outside of the pipe</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi6')"><div class="q-check"></div>The screw-down crown is always a single-piece construction</div>
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi6')"><div class="q-check"></div>The screw-down crown springs away from the case when unscrewed, so it can be turned without engaging the threads</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi6')"><div class="q-check"></div>A screw-down crown cannot be used to set the time</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi6', 'Correct. The two-part design allows the outer crown to spring clear of the threads — keyway slots then engage the stem for winding. Pulling further out enables time setting. Pushing in disengages the clutch and allows the crown to screw down and compress the seal.')">Submit</button>
+      <div class="q-feedback" id="qi6-fb"></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-item" id="qi7">
+      <div class="q-badge">True / False</div>
+      <div class="q-text">7. True or False: All pushers use small O-rings, and if a pusher leaks it is typical to replace the entire pusher rather than just the O-ring.</div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="selectSingle(this,'qi7')"><div class="q-check"></div>True</div>
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi7')"><div class="q-check"></div>False</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi7', 'False — with few exceptions all pushers do use O-rings, but the statement says it is typical to replace the entire pusher, which is correct practice. However the question says \"all\" pushers — there are rare exceptions. Additionally, if the O-ring can be replaced separately, apply silicone grease. Pushers should not be operated underwater.')">Submit</button>
+      <div class="q-feedback" id="qi7-fb"></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-item" id="qi8">
+      <div class="q-badge">Single answer</div>
+      <div class="q-text">8. Which best describes the wet (overpressure) test for water resistance?</div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="selectSingle(this,'qi8')"><div class="q-check"></div>The watch is submerged and checked for water leaking inside directly</div>
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi8')"><div class="q-check"></div>The watch is placed in a sealed chamber, pressurised, then lowered into water — air bubbles indicate a leak as pressure is released</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi8')"><div class="q-check"></div>The watch is submerged and any surface bubbles indicate a leak</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi8')"><div class="q-check"></div>Air bubbles during pressurisation indicate a leak</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi8', 'Correct. The watch sits in the air space during pressurisation — air enters the case if it leaks. Only when the watch is lowered into water and pressure slowly released (over 1 minute) does the entered air bubble out, revealing the leak location.')">Submit</button>
+      <div class="q-feedback" id="qi8-fb"></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-item" id="qi9">
+      <div class="q-badge">Single answer</div>
+      <div class="q-text">9. Which best describes the dry test method?</div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="selectSingle(this,'qi9')"><div class="q-check"></div>The watch is submerged in a liquid other than water</div>
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi9')"><div class="q-check"></div>The watch is placed in a sealed pressurised chamber; the change in case deformation indicates whether air is leaking in</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi9')"><div class="q-check"></div>The watch is exposed to air and external deformation indicates water resistance</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi9')"><div class="q-check"></div>Condensation forming inside indicates a leak</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi9', 'Correct. The case back and crystal bow inward under pressure. A sealed watch holds this deformation constant. A leaking watch: air enters, pressure difference reduces, case moves back toward normal shape. The machine detects this return movement.')">Submit</button>
+      <div class="q-feedback" id="qi9-fb"></div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-item" id="qi10">
+      <div class="q-badge">True / False</div>
+      <div class="q-text">10. A vacuum tester effectively tests water resistance for ratings higher than 10 m.</div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="selectSingle(this,'qi10')"><div class="q-check"></div>True</div>
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi10')"><div class="q-check"></div>False</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi10', 'False. A perfect vacuum is only 1 atm (≈1 bar ≈ 10 m equivalent) below atmospheric pressure. Most modern watches are rated above this, so the vacuum tester cannot apply sufficient differential pressure to properly test them.')">Submit</button>
+      <div class="q-feedback" id="qi10-fb"></div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-item" id="qi11">
+      <div class="q-badge">True / False</div>
+      <div class="q-text">11. Testing procedures for diver's watches are similar to standard watches, and any watchmaker can safely test and re-seal one.</div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="selectSingle(this,'qi11')"><div class="q-check"></div>True</div>
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi11')"><div class="q-check"></div>False</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi11', 'False. Diver\'s watch testing under ISO 6425 is far more stringent — the diver\'s life may depend on it. Never agree to test or re-seal a diver\'s watch without calibrated equipment and appropriate insurance. Refer to the brand\'s official service agency.')">Submit</button>
+      <div class="q-feedback" id="qi11-fb"></div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="q-item" id="qi12">
+      <div class="q-badge">Single answer</div>
+      <div class="q-text">12. In the overpressure test, how long is allowed for air to enter the case during pressurisation?</div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="selectSingle(this,'qi12')"><div class="q-check"></div>2 minutes</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi12')"><div class="q-check"></div>5 minutes</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi12')"><div class="q-check"></div>8 minutes</div>
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi12')"><div class="q-check"></div>10 minutes</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi12', 'ISO 22810:2010 specifies a minimum of 10 minutes at rated pressure before lowering the watch into water for the depressurisation phase.')">Submit</button>
+      <div class="q-feedback" id="qi12-fb"></div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="q-item" id="qi13">
+      <div class="q-badge">True / False</div>
+      <div class="q-text">13. In the overpressure test, air bubbles coming from the case (not from bezel/spring bars) always indicate a leak inside the case.</div>
+      <div class="q-opts">
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi13')"><div class="q-check"></div>True</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi13')"><div class="q-check"></div>False</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi13', 'True. Bubbles from the bezel and spring bars are expected and not a concern. Bubbles coming from the case itself (crown area, crystal edge, case back) indicate air that entered during pressurisation is now escaping — the watch has leaked.')">Submit</button>
+      <div class="q-feedback" id="qi13-fb"></div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="q-item" id="qi14">
+      <div class="q-badge">Single answer</div>
+      <div class="q-text">14. In the condensation test, to what temperature is the watch case heated?</div>
+      <div class="q-opts">
+        <div class="q-opt" onclick="selectSingle(this,'qi14')"><div class="q-check"></div>You never heat a watch case</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi14')"><div class="q-check"></div>Ambient room temperature</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi14')"><div class="q-check"></div>35–40°C / 95–104°F</div>
+        <div class="q-opt" data-correct onclick="selectSingle(this,'qi14')"><div class="q-check"></div>40–45°C / 104–113°F</div>
+        <div class="q-opt" onclick="selectSingle(this,'qi14')"><div class="q-check"></div>45–50°C / 113–122°F</div>
+      </div>
+      <button class="submit-btn" onclick="submitSingle('qi14', 'ISO 22810:2010 specifies 40–45°C (104–113°F). A food dehydrator works well for this purpose. The crystal must reach this temperature before the cold water drop is applied.')">Submit</button>
+      <div class="q-feedback" id="qi14-fb"></div>
+    </div>
+
+    <div class="score-panel" id="scorePanel">
+      <div class="sp-val" id="scoreVal">—</div>
+      <div class="sp-label">Questions Answered Correctly</div>
+      <div class="sp-msg" id="scoreMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="summary">
+  <div class="sum-tag">Key Takeaway</div>
+  <blockquote>
+    "Water resistance is not a fixed property — it is a momentary test result on a new watch under static pressure. Everything you do as a watchmaker affects it: the condition of the gaskets, the cleanliness of the mating surfaces, and the care taken when closing the case."
+  </blockquote>
+</div>
+
+<footer>
+  A Visual Guide to Water Protection · Watchmaking Fundamentals Part IX
+</footer>
+
+<script>
+  // BUBBLES
+  const bc = document.getElementById('bubbles');
+  for (let i = 0; i < 18; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 4 + Math.random() * 10;
+    b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;bottom:0;animation-duration:${4+Math.random()*8}s;animation-delay:${Math.random()*8}s;`;
+    bc.appendChild(b);
+  }
+
+  // DEPTH BARS
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('bar-30m').style.width = '30%';
+      document.getElementById('bar-50m').style.width = '48%';
+      document.getElementById('bar-100m').style.width = '68%';
+      document.getElementById('bar-200m').style.width = '88%';
+      document.getElementById('bar-diver').style.width = '100%';
+    }, 400);
+  });
+
+  function toggleDepth(row, id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  // SEAL TABS
+  function sealTab(btn, id) {
+    document.querySelectorAll('.seal-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.seal-state').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('seal-' + id).classList.add('active');
+  }
+
+  // QUIZ STATE
+  const answered = {};
+  let correctCount = 0;
+  let totalAnswered = 0;
+
+  function selectSingle(el, qid) {
+    if (answered[qid]) return;
+    const opts = el.closest('.q-opts').querySelectorAll('.q-opt');
+    opts.forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    el.querySelector('.q-check').textContent = '●';
+  }
+
+  function toggleMulti(el) {
+    const qid = el.closest('.q-item').id;
+    if (answered[qid]) return;
+    el.classList.toggle('selected');
+    el.querySelector('.q-check').textContent = el.classList.contains('selected') ? '✓' : '';
+  }
+
+  function submitSingle(qid, explanation) {
+    if (answered[qid]) return;
+    const item = document.getElementById(qid);
+    const selected = item.querySelector('.q-opt.selected');
+    const fb = document.getElementById(qid + '-fb');
+    if (!selected) { fb.textContent = 'Please select an answer first.'; fb.className = 'q-feedback fail show'; return; }
+    answered[qid] = true;
+    totalAnswered++;
+    item.querySelector('.submit-btn').disabled = true;
+    const isCorrect = selected.hasAttribute('data-correct');
+    if (isCorrect) { selected.className = 'q-opt correct'; selected.querySelector('.q-check').textContent = '✓'; correctCount++; }
+    else {
+      selected.className = 'q-opt wrong'; selected.querySelector('.q-check').textContent = '✗';
+      // Reveal correct
+      item.querySelectorAll('.q-opt[data-correct]').forEach(o => { o.classList.add('revealed-correct'); o.querySelector('.q-check').textContent = '✓'; });
+    }
+    fb.textContent = (isCorrect ? '✓ Correct. ' : '✗ Incorrect. ') + explanation;
+    fb.className = 'q-feedback ' + (isCorrect ? 'ok' : 'fail') + ' show';
+    updateScore();
+  }
+
+  function submitMulti(qid, explanation) {
+    if (answered[qid]) return;
+    const item = document.getElementById(qid);
+    const opts = item.querySelectorAll('.q-opt');
+    const fb = document.getElementById(qid + '-fb');
+    const selected = [...opts].filter(o => o.classList.contains('selected'));
+    if (!selected.length) { fb.textContent = 'Please select at least one answer.'; fb.className = 'q-feedback fail show'; return; }
+    answered[qid] = true;
+    totalAnswered++;
+    item.querySelector('.submit-btn').disabled = true;
+    const correctOpts = [...opts].filter(o => o.hasAttribute('data-correct'));
+    const selIds = selected.map(o => o.textContent.trim());
+    const corrIds = correctOpts.map(o => o.textContent.trim());
+    const allCorrect = selIds.length === corrIds.length && selIds.every(s => corrIds.includes(s));
+    opts.forEach(o => {
+      const isSel = o.classList.contains('selected');
+      const isCorr = o.hasAttribute('data-correct');
+      o.classList.remove('selected');
+      if (isSel && isCorr) { o.className = 'q-opt correct'; o.querySelector('.q-check').textContent = '✓'; }
+      else if (isSel && !isCorr) { o.className = 'q-opt wrong'; o.querySelector('.q-check').textContent = '✗'; }
+      else if (!isSel && isCorr) { o.classList.add('revealed-correct'); o.querySelector('.q-check').textContent = '✓'; }
+    });
+    if (allCorrect) correctCount++;
+    fb.textContent = (allCorrect ? '✓ Correct! ' : '✗ Not quite — ') + explanation;
+    fb.className = 'q-feedback ' + (allCorrect ? 'ok' : 'fail') + ' show';
+    updateScore();
+  }
+
+  function updateScore() {
+    document.getElementById('quiz-status').textContent = `${totalAnswered} / 14 answered — ${correctCount} correct`;
+    if (totalAnswered === 14) {
+      const pct = Math.round(correctCount / 14 * 100);
+      const panel = document.getElementById('scorePanel');
+      document.getElementById('scoreVal').textContent = `${correctCount} / 14`;
+      document.getElementById('scoreMsg').textContent = pct >= 90 ? 'Excellent — thorough understanding of water protection.' : pct >= 70 ? 'Good — review the sections on testing methods and ratings.' : 'Review the full lesson before moving on.';
+      panel.classList.add('show');
+    }
+  }
+</script>
+</body>
+</html>
